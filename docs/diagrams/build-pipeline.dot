@@ -1,0 +1,13 @@
+digraph Pipeline {
+  graph [rankdir=TB, bgcolor="#F5F6F2", pad="0.42", nodesep="0.35", ranksep="0.38", fontname="DejaVu Sans", fontsize=26, fontcolor="#173A40", labelloc=t, label="RAWQ  /  iOS BUILD PIPELINE\n\nSource to unsigned IPA", dpi=145];
+  node [shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#CAD9D0", penwidth=1.3, fontname="DejaVu Sans", fontcolor="#173A40", fontsize=15, margin="0.30,0.20", width=5.6];
+  edge [color="#799B87", penwidth=1.8, arrowsize=0.65];
+  source [label="01   SOURCE DISCOVERY\nFlutter project + native iOS project\nmobile/  ·  rawq/mobile/  ·  source ZIP"];
+  quality [label="02   QUALITY GATES\nflutter pub get\nflutter analyze  →  flutter test"];
+  compile [label="03   COMPILE ON macOS\niPhoneOS profile build\nflutter build ios --profile --no-codesign", fillcolor="#173A40", fontcolor="#F5F6F2", color="#173A40"];
+  package [label="04   VALIDATE & PACKAGE\nCheck Runner is Mach-O\nCreate Payload/Runner.app  ·  Test ZIP"];
+  artifact [label="05   DOWNLOAD BUILD OUTPUT\nUnsigned IPA + SHA-256 checksum + notes\nGitHub Actions artifacts  /  7-day retention", fillcolor="#DDEACA"];
+  note [shape=plaintext, width=0, margin=0, fontsize=12, fontcolor="#526C66", label="Workflow design, not a successful-build record.\nA complete app source and signing setup are separate requirements."];
+  source -> quality -> compile -> package -> artifact;
+  artifact -> note [style=invis];
+}

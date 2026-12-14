@@ -1,0 +1,14 @@
+digraph Artifacts {
+  graph [rankdir=TB, bgcolor="#F5F6F2", pad="0.40", nodesep="0.30", ranksep="0.38", fontname="DejaVu Sans", fontsize=24, fontcolor="#173A40", labelloc=t, label="WHAT THE WORKFLOW PACKAGES", dpi=145];
+  node [shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#CAD9D0", fontname="DejaVu Sans", fontcolor="#173A40", fontsize=13, margin="0.20,0.16"];
+  edge [color="#799B87", penwidth=1.5, arrowsize=0.6];
+  download [label="Rawq-iOS-unsigned-IPA\nActions artifact", fillcolor="#173A40", fontcolor="#F5F6F2"];
+  ipa [label="Rawq-iOS-unsigned.ipa\nZIP package"];
+  checksum [label="SHA256SUMS.txt\nSHA-256 integrity checksum"];
+  notes [label="README.txt\nSigning and backend notes"];
+  payload [label="Payload/Runner.app\nCompiled Flutter iOS application", fillcolor="#DDEACA"];
+  download -> ipa; download -> checksum; download -> notes;
+  ipa -> payload;
+  note [shape=plaintext, label="Unsigned output requires signing and provisioning\nbefore installation on a normal iPhone.", fontsize=12, fontcolor="#526C66"];
+  payload -> note [style=invis];
+}
