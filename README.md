@@ -1,12 +1,77 @@
-# Rawq · Flutter iOS Build Pipeline
+# رَوْق · Rawq
 
-**Personal build engineering project by Yazan Al Hasani**
+**Chalet management, thoughtfully arranged.**
+A personal product experience by **Yazan Al Hasani**.
 
-A GitHub Actions pipeline that takes a complete Flutter project through static analysis, tests, iPhoneOS compilation and downloadable unsigned IPA packaging.
+![Rawq product presentation: property management, booking calendar and monthly reports](docs/images/rawq-product-showcase.png)
 
-> **بالعربي:** هذا مشروع شخصي لأتمتة بناء تطبيق Flutter على iOS. يوضّح خطوات فحص الكود واختباره وتجميعه وتجهيز ملف IPA. كود تطبيق Rawq وواجهاته غير مرفقين في هذا المستودع.
+## الفكرة
 
-![Rawq pipeline: source discovery, quality checks, iOS compilation, packaging and downloadable artifacts](docs/images/build-pipeline.png)
+روق يجمع إدارة الشاليهات والحجوزات والمصاريف والتقارير في مساحة عربية هادئة.
+بدل التنقل بين جداول منفصلة، تظهر المواعيد والشاليهات والأرقام ضمن تجربة واحدة،
+بتدرجات أخضر وعاجي، وتسلسل واضح للمعلومات، واتجاه عربي كامل.
+
+This repository brings together a redesigned product presentation, an interactive
+browser showcase, and separate Flutter iOS build tooling. The presentation is
+based on the app views provided by its author. The original Flutter application's
+source is not bundled here.
+
+## Explore the experience
+
+| View | What it communicates |
+|---|---|
+| Overview | Upcoming stays, properties, earned revenue and operating surplus |
+| Booking calendar | A month view, property filter and selected-day details |
+| Properties | Chalet cards, weekday/weekend sample rates and booking entry |
+| Expenses | A property-linked ledger that feeds the monthly summary |
+| Reports | Earned revenue, future bookings, expenses, per-property totals and CSV export |
+| Notifications | A quiet, contextual place for short updates |
+
+### A presentation, rather than a raw screen capture
+
+The cover is an art-directed product visualization inspired by the supplied app
+views. It removes recording indicators, operating-system chrome and test guest
+labels, and brings the product's interface language into a coherent presentation.
+The property imagery is illustrative and does not represent an identified live
+listing. Values and dates shown in the interactive showcase are fictional.
+
+### Interactive browser showcase
+
+The [showcase source](showcase/) rebuilds the key interface as a responsive Arabic
+browser experience. It includes functioning navigation, month switching,
+property/day filters, booking detail dialogs, local demonstration booking and
+expense entry, overlap validation, derived summaries, CSV export and a reset
+control. Phone layouts use bottom navigation; wider layouts use a sidebar.
+
+The initial demonstration is anchored to **9 November 2026**. Earned revenue is
+counted by checkout month for stays completed by that demonstration date. Future
+bookings appear separately. Expenses belong to their recorded month.
+
+```sh
+python3 -m http.server 8088
+```
+
+Open `http://localhost:8088/showcase/`. Changes stay in this browser under a
+separate demonstration storage key. The showcase does not submit real bookings,
+process payments or connect to a live backend. It is a presentation implementation,
+not the original Flutter application or a verified mobile release.
+
+## Source layout
+
+```text
+showcase/                             Interactive Arabic product presentation
+showcase/assets/chalet-illustration.png   Original illustrative property image
+docs/images/rawq-product-showcase.png Product presentation board
+.github/workflows/build-rawq-ipa.yml   Separate iOS build tooling
+docs/diagrams/                       Editable build diagrams
+```
+
+## Flutter iOS build tooling
+
+The build workflow is kept as a separate engineering part of this project.
+It needs the complete Flutter source before it can compile an iOS application.
+
+![Rawq workflow from source discovery to unsigned IPA](docs/images/build-pipeline.png)
 
 ## Project at a glance
 
@@ -18,9 +83,9 @@ A GitHub Actions pipeline that takes a complete Flutter project through static a
 | Build target | iPhoneOS profile, ahead-of-time compiled, unsigned |
 | Integrity checks | Mach-O binary check, archive validation and SHA-256 checksum |
 | Delivery | Actions artifacts retained for seven days |
-| Current scope | Workflow tooling; application source must be supplied separately |
+| iOS source requirement | Complete Flutter application source must be supplied separately |
 
-The images describe the actual workflow configuration. They are engineering diagrams, rather than application screenshots or evidence of a successful build. An iOS build has not been verified from this source-only workflow repository.
+The build diagrams describe the workflow configuration. A successful iOS build has not been verified from this repository without the original application source.
 
 ## Why this project exists
 
@@ -77,7 +142,7 @@ When a run fails, the workflow attempts to upload available `Podfile.lock` and `
 
 **Installation boundary:** an unsigned IPA needs suitable signing and provisioning before installation on a normal iPhone. This pipeline does not install the app, publish to TestFlight or App Store, or connect a phone.
 
-## Repository layout
+## Build diagram sources
 
 ```text
 .github/workflows/build-rawq-ipa.yml   Build automation
